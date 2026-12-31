@@ -3,7 +3,7 @@ services:
     name: animated-video-studio-mcp
     runtime: docker
     region: singapore
-    plan: starter
+    plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
     envVars:
@@ -23,7 +23,3 @@ services:
         value: /app/studio_data
       - key: JSON2VIDEO_FREE_BUDGET_SECONDS
         value: "600"
-    disk:
-      name: studio-data
-      mountPath: /app/studio_data
-      sizeGB: 1
