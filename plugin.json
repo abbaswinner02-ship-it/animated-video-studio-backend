@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "rizviabbaas@gmail.com",
+    "name": "abbas rizvi"
+  },
+  "description": "A research-led animated video production studio with deployable Magic Hour, ElevenLabs and JSON2Video integrations, word-timed captions, asynchronous rendering and verified export workflows.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "Interactive"
+        ],
+        "category": "Creativity",
+        "defaultPrompt": [
+          "Create a complete animated video from this hint: explain how black holes work.",
+          "Make an original animated story from this idea: a tiny tea seller discovers a mysterious customer.",
+          "Research this topic, then create and render a scene-by-scene animated video with synchronized captions."
+        ],
+        "developerName": "abbas rizvi",
+        "displayName": "Animated Video Studio",
+        "longDescription": "Creates researched animated videos from a short hint. Includes deployable backend and Streamable-HTTP MCP source for Magic Hour LTX-2.5 scene generation, ElevenLabs narration and Scribe word timestamps, and JSON2Video rendering. Requires backend deployment, rotated provider secrets and an HTTPS MCP connection before live provider tools are available in ChatGPT. Never simulates missing services or QA passes.",
+        "shortDescription": "AI animated video studio"
+      }
+    }
+  },
+  "name": "animated-video-studio",
+  "version": "0.2.2"
+}

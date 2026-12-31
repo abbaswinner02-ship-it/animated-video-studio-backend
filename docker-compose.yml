@@ -1,0 +1,25 @@
+services:
+  gateway:
+    build: .
+    command: ["uvicorn", "backend.app:app", "--host", "0.0.0.0", "--port", "8000"]
+    env_file: .env
+    volumes:
+      - studio-data:/app/studio_data
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+  mcp:
+    build: .
+    command: ["python", "-m", "backend.mcp_server"]
+    env_file: .env
+    environment:
+      STUDIO_DATA_DIR: /app/studio_data
+      MCP_PORT: "8001"
+      MCP_ALLOWED_HOSTS: "localhost,127.0.0.1"
+    volumes:
+      - studio-data:/app/studio_data
+    ports:
+      - "127.0.0.1:8001:8001"
+    restart: unless-stopped
+volumes:
+  studio-data:

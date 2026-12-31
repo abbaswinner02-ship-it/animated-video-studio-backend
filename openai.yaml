@@ -1,0 +1,6 @@
+interface:
+  display_name: Animated Video Studio
+  short_description: AI animated video studio
+  default_prompt: Create a complete animated video from my short hint.
+policy:
+  allow_implicit_invocation: true

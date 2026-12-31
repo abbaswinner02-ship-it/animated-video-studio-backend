@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: animated-video-studio-mcp
+    runtime: docker
+    region: singapore
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: STUDIO_API_TOKEN
+        generateValue: true
+      - key: MAGIC_HOUR_API_KEY
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: JSON2VIDEO_API_KEY
+        sync: false
+      - key: ELEVENLABS_VOICE_ID
+        sync: false
+      - key: ELEVENLABS_MODEL_ID
+        value: eleven_multilingual_v2
+      - key: STUDIO_DATA_DIR
+        value: /app/studio_data
+      - key: JSON2VIDEO_FREE_BUDGET_SECONDS
+        value: "600"
+    disk:
+      name: studio-data
+      mountPath: /app/studio_data
+      sizeGB: 1
