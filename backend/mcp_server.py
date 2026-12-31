@@ -108,10 +108,9 @@ def create_asgi_app():
         allowed_hosts=hosts,
         allowed_origins=[],
     )
-    app = mcp.streamable_http_app(
-        host="0.0.0.0",
-        transport_security=transport_security,
-    )
+    # MCP SDK 1.x reads transport security from FastMCP settings.
+    mcp.settings.transport_security = transport_security
+    app = mcp.streamable_http_app()
     return BearerTokenMiddleware(app, token)
 
 
